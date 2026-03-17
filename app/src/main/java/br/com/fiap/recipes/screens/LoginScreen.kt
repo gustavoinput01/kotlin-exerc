@@ -24,6 +24,10 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,11 +37,15 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import br.com.fiap.recipes.R
+import br.com.fiap.recipes.navigation.Destination
 import br.com.fiap.recipes.ui.theme.RecipesTheme
 
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier) {
+fun LoginScreen(navController: NavController) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -55,7 +63,7 @@ fun LoginScreen(modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.Center
         ) {
             LoginTittle()
-            LoginForm()
+            LoginForm(navController)
         }
     }
 
@@ -66,7 +74,7 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 @Composable
 private fun LoginScreenPreview() {
     RecipesTheme() {
-        LoginScreen()
+        LoginScreen(rememberNavController())
     }
     
 }
@@ -103,11 +111,23 @@ private fun LoginTittlePreview() {
 }
 
 @Composable
-fun LoginForm(modifier: Modifier = Modifier) {
+fun LoginForm(navController: NavController) {
+
+    var email by remember {
+        mutableStateOf("")
+    }
+
+    var password by remember {
+        mutableStateOf("")
+    }
+
+
     Column() {
         OutlinedTextField(
-            value = "",
-            onValueChange = {},
+            value = email,
+            onValueChange = { emailValue ->
+                email = emailValue
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(4.dp),
@@ -136,8 +156,10 @@ fun LoginForm(modifier: Modifier = Modifier) {
             )
         )
         OutlinedTextField(
-            value = "",
-            onValueChange = {},
+            value = password,
+            onValueChange = {senha ->
+                password = senha
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(4.dp),
@@ -174,7 +196,7 @@ fun LoginForm(modifier: Modifier = Modifier) {
         )
         Spacer(modifier = Modifier.height(32.dp))
         Button(
-            onClick = {},
+            onClick = { navController.navigate(Destination.HomeScreen.createRoute(email))}, //rota do clique do botal sign in
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp),
@@ -198,7 +220,9 @@ fun LoginForm(modifier: Modifier = Modifier) {
                 color = Color(0xFFED1459)
             )
             TextButton(
-                onClick = {}
+                onClick = {
+                    navController.navigate(Destination.SignupScreen.route)
+                }
             ) {
                 Text(
                     text = stringResource(R.string.sign_up),
@@ -217,7 +241,7 @@ fun LoginForm(modifier: Modifier = Modifier) {
 @Composable
 private fun LoginFormPreview() {
     RecipesTheme() {
-        LoginForm()
+        LoginForm(rememberNavController())
     }
 }
 

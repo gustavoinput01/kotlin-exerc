@@ -13,11 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,12 +27,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import br.com.fiap.recipes.R
+import br.com.fiap.recipes.navigation.Destination
 import br.com.fiap.recipes.ui.theme.RecipesTheme
 import br.com.fiap.recipes.ui.theme.poppinsFamily
 
 @Composable
-fun  InitialScreen(){
+fun  InitialScreen(navController: NavController){
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -91,14 +92,16 @@ fun  InitialScreen(){
                 )
                 Row {
                     Button(
-                        onClick = {},
+                        onClick = {
+                            navController.navigate(Destination.LoginScreen.route)
+                        },
                         colors = ButtonDefaults
                             .buttonColors(
-                                containerColor = Color(0xFFED1459)
+                                containerColor = MaterialTheme.colorScheme.primary
                             ),
                         border = BorderStroke(
                             width = 2.dp,
-                            color = Color(0xFFFFC107)
+                            color = MaterialTheme.colorScheme.tertiary
                         ),
                         modifier = Modifier
                             .size(width = 128.dp, height = 48.dp)
@@ -114,14 +117,17 @@ fun  InitialScreen(){
                     }
                     Spacer(modifier = Modifier.width(16.dp))
                     Button(
-                        onClick = {},
+                        onClick = {
+                            navController.navigate(Destination.SignupScreen.route)
+
+                        },
                         colors = ButtonDefaults
                             .buttonColors(
-                                containerColor = Color(0xFFFFC107)
+                                containerColor = MaterialTheme.colorScheme.tertiary
                             ),
                         border = BorderStroke(
                             width = 1.dp,
-                            color = Color(0xFFED1459)
+                            color = MaterialTheme.colorScheme.primary
                         ),
                         modifier = Modifier
                             .width(128.dp)
@@ -130,7 +136,7 @@ fun  InitialScreen(){
                     ) {
                         Text(
                             text = stringResource(R.string.button_signup),
-                            color = Color(0xFFED1459),
+                            color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp
                         )
@@ -150,7 +156,7 @@ fun  InitialScreen(){
 )
 fun InitialScreenPreview(){
     RecipesTheme {
-        InitialScreen()
+        InitialScreen(rememberNavController())
     }
 
 }

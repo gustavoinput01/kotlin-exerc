@@ -40,6 +40,7 @@ android {
 }
 
 dependencies {
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -58,4 +59,7 @@ dependencies {
 
     //Importação de mais ícones
     implementation("androidx.compose.material:material-icons-extended-android:1.7.8")
+
+    //navigation Compose dependence
+    implementation(libs.androidx.navigation.compose)
 }
